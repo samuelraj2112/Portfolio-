@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam — Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Work+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F4FB;
+    --panel:#FFFFFF;
+    --line:#E6DFF2;
+    --ink:#332F3D;
+    --muted:#8C86A0;
+    --mint:#AEDBC4;
+    --blush:#F3C6C6;
+    --lavender:#CBBCEC;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;font-size:17.5px;}
+  body{background:var(--bg);color:var(--ink);font-family:'Work Sans',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 28px;}
+  a{color:inherit;}
+
+  header.site{position:sticky;top:0;z-index:20;background:rgba(247,244,251,0.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  nav.wrap{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;}
+  .brand{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.1rem;}
+  .brand span{color:var(--lavender);}
+  nav ul{list-style:none;display:flex;gap:26px;}
+  nav a{font-size:0.92rem;color:var(--muted);text-decoration:none;transition:color .2s;}
+  nav a:hover{color:var(--ink);}
+
+  .hero{padding:90px 0 64px;opacity:0;transform:translateY(12px);animation:rise .6s ease forwards;}
+  @keyframes rise{to{opacity:1;transform:translateY(0);}}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:16px;}
+  h1.hero-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1.15;max-width:14ch;}
+  h1.hero-title em{color:var(--blush);font-style:normal;background:linear-gradient(transparent 60%, var(--blush) 60%);}
+  .hero-sub{margin-top:18px;font-size:1.1rem;color:var(--muted);max-width:46ch;}
+  .hero-meta{margin-top:26px;display:flex;gap:20px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:0.85rem;color:var(--muted);}
+  .hero-meta span{border-left:2px solid var(--line);padding-left:10px;}
+
+  section{padding:56px 0;border-top:1px solid var(--line);}
+  .section-label{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;}
+  h2.section-title{font-family:'Poppins',sans-serif;font-weight:600;font-size:1.8rem;margin-top:6px;margin-bottom:30px;}
+
+  /* Client card */
+  .client-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;transition:box-shadow .25s;}
+  .client-card:hover{box-shadow:0 8px 24px rgba(203,188,236,0.28);}
+  .tag-pill{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--ink);background:var(--blush);padding:3px 10px;border-radius:20px;letter-spacing:0.04em;margin-bottom:10px;}
+  .client-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.25rem;margin-bottom:6px;}
+  .client-desc{color:var(--muted);font-size:0.95rem;max-width:42ch;}
+  .feature-tags{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  .feature-tags li{font-size:0.72rem;font-family:'IBM Plex Mono',monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:20px;}
+  .client-cta{align-self:center;}
+  .client-cta a{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;text-decoration:none;border-bottom:1px solid var(--lavender);padding-bottom:2px;}
+
+  /* Recipe card */
+  .recipe-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .25s;}
+  .recipe-card:hover{box-shadow:0 8px 24px rgba(174,219,196,0.3);}
+  .recipe-head{padding:26px 26px 20px;border-bottom:1px dashed var(--line);}
+  .recipe-tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--ink);background:var(--mint);padding:3px 10px;border-radius:20px;letter-spacing:0.04em;margin-bottom:10px;}
+  .recipe-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.4rem;}
+  .recipe-desc{color:var(--muted);font-size:0.95rem;margin-top:6px;max-width:44ch;}
+  .live-note{margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--muted);}
+  .recipe-body{display:grid;grid-template-columns:1fr 1.3fr;}
+  @media (max-width:640px){.recipe-body{grid-template-columns:1fr;}}
+  .ingredients,.method{padding:22px 26px;}
+  .ingredients{border-right:1px dashed var(--line);}
+  @media (max-width:640px){.ingredients{border-right:none;border-bottom:1px dashed var(--line);}}
+  .block-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;}
+  .ingredient-list{list-style:none;display:flex;flex-wrap:wrap;gap:7px;}
+  .ingredient-list li{font-family:'IBM Plex Mono',monospace;font-size:0.74rem;background:var(--bg);border:1px solid var(--line);padding:4px 9px;border-radius:20px;}
+  .method-list{list-style:none;}
+  .method-list li{position:relative;padding-left:16px;margin-bottom:9px;font-size:0.92rem;}
+  .method-list li::before{content:"·";position:absolute;left:0;color:var(--mint);font-weight:700;}
+  .role-note{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:0.8rem;color:var(--muted);}
+  .role-note strong{color:var(--ink);}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;}
+  .skill-group h3{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--ink);letter-spacing:0.06em;margin-bottom:8px;}
+  .skill-group ul{list-style:none;font-size:0.92rem;color:var(--muted);}
+  .skill-group li{padding:2px 0;}
+
+  footer{padding:60px 0 50px;border-top:1px solid var(--line);}
+  .contact-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:clamp(1.5rem,4vw,2rem);max-width:14ch;}
+  .contact-title span{color:var(--blush);}
+  .contact-links{margin-top:22px;display:flex;gap:22px;flex-wrap:wrap;}
+  .contact-links a{font-family:'IBM Plex Mono',monospace;font-size:0.94rem;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;}
+  .contact-links a:hover{color:var(--ink);border-color:var(--blush);}
+  .foot-meta{margin-top:34px;font-size:0.75rem;color:var(--muted);font-family:'IBM Plex Mono',monospace;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav class="wrap">
+    <div class="brand">SAM<span>.</span></div>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Chennai, India · Open to remote roles</div>
+    <h1 class="hero-title">Full-stack builder. <em>AI-native</em> workflow.</h1>
+    <p class="hero-sub">I design, build and ship web apps end to end — prompt engineering and vibe-coding tools included in my process, not a replacement for it.</p>
+    <div class="hero-meta">
+      <span>B.Sc. CS, 2026</span>
+      <span>React · Python · SQL</span>
+      <span style="font-size:1.05rem;font-weight:600;color:var(--ink);">AI prompt engineer &amp; vibe coder</span>
+    </div>
+  </section>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-label">Client work</div>
+    <h2 class="section-title">Nalam Therapy by Dhanya</h2>
+
+    <div class="client-card">
+      <div class="client-info">
+        <span class="tag-pill">US-based client</span>
+        <div class="client-title">A calm site for booking care</div>
+        <div class="client-desc">Therapist website built for easy first bookings.</div>
+        <ul class="feature-tags">
+          <li>Responsive design</li>
+          <li>Consultation booking</li>
+          <li>WhatsApp integration</li>
+        </ul>
+      </div>
+      <div class="client-cta">
+        <a href="https://nalamtherapybydhanya.com" target="_blank" rel="noopener">nalamtherapybydhanya.com ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">Own product</div>
+    <h2 class="section-title">Kitchen Flow</h2>
+
+    <div class="recipe-card">
+      <div class="recipe-head">
+        <span class="recipe-tag">Own product</span>
+        <div class="recipe-title">Kitchen Flow</div>
+        <div class="recipe-desc">Cost &amp; inventory clarity for cloud kitchens.</div>
+        <div class="live-note">Live link — coming soon</div>
+      </div>
+      <div class="recipe-body">
+        <div class="ingredients">
+          <div class="block-label">Stack</div>
+          <ul class="ingredient-list">
+            <li>HTML/CSS/JS</li>
+            <li>React</li>
+            <li>Python</li>
+            <li>SQL</li>
+            <li>Figma</li>
+            <li>Vercel</li>
+            <li>GitHub</li>
+          </ul>
+        </div>
+        <div class="method">
+          <div class="block-label">Features</div>
+          <ul class="method-list">
+            <li>Recipe Master &amp; ingredient tracking</li>
+            <li>Live inventory</li>
+            <li>Cost-per-meal &amp; bulk costing</li>
+            <li>Profit &amp; expense tracking</li>
+            <li>Sales &amp; analytics dashboard</li>
+          </ul>
+          <div class="role-note"><strong>Role:</strong> full end-to-end build — design, frontend, backend, database, deployment.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-label">Toolkit</div>
+    <h2 class="section-title">What I build with</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Frontend</h3>
+        <ul><li>HTML/CSS/JS</li><li>React</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Backend &amp; Data</h3>
+        <ul><li>Python</li><li>SQL</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Design</h3>
+        <ul><li>Figma</li><li>Canva</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Deployment</h3>
+        <ul><li>Vercel</li><li>GitHub</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>AI workflow</h3>
+        <ul><li style="font-size:1.05rem;font-weight:600;color:var(--ink);">Prompt engineering</li><li style="font-size:1.05rem;font-weight:600;color:var(--ink);">Vibe coding</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-title">Let's build your <span>next tool</span>.</div>
+    <div class="contact-links">
+      <a href="mailto:samuelraj5881@gmail.com">samuelraj5881@gmail.com</a>
+      <a href="tel:+916374679180">+91 63746 79180</a>
+    </div>
+    <div class="foot-meta">Chennai, India · Available for remote / WFH roles</div>
+  </div>
+</footer>
+
+</body>
+</html>
